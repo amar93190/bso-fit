@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BSoFit Coaching – Sport & Bien-être pour Femmes</title>
+<meta name="description" content="BSoFit Coaching : programmes de sport personnalisés pour femmes et mamans, 100% à la maison. Sans matériel, sans régime strict, avec résultats durables.">
+<meta property="og:title" content="BSoFit Coaching – Sport & Bien-être pour Femmes">
+<meta property="og:description" content="Programmes de sport à domicile pour femmes et mamans. Coaching individuel, reprise en douceur, résultats durables.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ── */
+:root {
+  --rose:        #E8A598;
+  --rose-dark:   #C97B6A;
+  --rose-pale:   #F5E2DC;
+  --cream:       #FBF7F4;
+  --warm:        #F3EAE3;
+  --brown:       #3D2B1F;
+  --brown-mid:   #5C3D2E;
+  --brown-light: #7A5C4E;
+  --accent:      #C9A96E;
+  --sage:        #8FA888;
+  --white:       #FFFFFF;
+  --radius-sm:   12px;
+  --radius-md:   20px;
+  --radius-lg:   32px;
+  --shadow-sm:   0 4px 16px rgba(61,43,31,.08);
+  --shadow-md:   0 12px 40px rgba(61,43,31,.1);
+  --shadow-lg:   0 24px 64px rgba(61,43,31,.14);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--warm); }
+::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 3px; }
+
+/* ── TYPOGRAPHY ── */
+.t-tag {
+  font-size: .7rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--rose-dark); display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 1rem;
+}
+.t-tag::before {
+  content: ''; display: block; width: 24px; height: 1.5px;
+  background: var(--rose-dark);
+}
+.t-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.4rem, 6vw, 5.8rem);
+  font-weight: 300; line-height: 1.05; color: var(--brown);
+}
+.t-h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 300; line-height: 1.15; color: var(--brown);
+}
+.t-h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 600; color: var(--brown);
+}
+em { font-style: italic; color: var(--rose-dark); }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .9rem 2rem; border-radius: 50px; border: none;
+  font-family: 'DM Sans', sans-serif; font-size: .88rem; font-weight: 500;
+  letter-spacing: .04em; cursor: pointer; text-decoration: none;
+  transition: all .25s ease;
+}
+.btn-fill { background: var(--rose-dark); color: white; }
+.btn-fill:hover { background: var(--brown); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(61,43,31,.22); }
+.btn-outline { background: transparent; color: var(--brown); border: 1.5px solid rgba(61,43,31,.3); }
+.btn-outline:hover { background: var(--brown); color: white; transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,.35); }
+.btn-ghost:hover { background: white; color: var(--brown); }
+.btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .2s; }
+.btn:hover svg { transform: translateX(3px); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 5rem;
+  background: rgba(251,247,244,.88);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid rgba(232,165,152,.18);
+  transition: all .3s;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.65rem; font-weight: 600; letter-spacing: .04em;
+  color: var(--brown); text-decoration: none;
+}
+.nav-logo em { font-style: normal; color: var(--rose-dark); }
+.nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: .8rem; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; text-decoration: none; color: var(--brown-light);
+  transition: color .2s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 1.5px; background: var(--rose-dark);
+  transform: scaleX(0); transition: transform .25s;
+}
+.nav-links a:hover { color: var(--rose-dark); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta { background: var(--brown); color: white !important; padding: .6rem 1.5rem; border-radius: 50px; }
+.nav-cta:hover { background: var(--rose-dark) !important; }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; justify-content: center;
+  align-items: center; gap: 5px; width: 40px; height: 40px;
+  background: none; border: none; cursor: pointer; z-index: 201;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--brown); border-radius: 2px; transition: all .3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; width: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile overlay */
+.mobile-nav {
+  display: none; position: fixed; inset: 0; z-index: 199;
+  background: var(--cream);
+  flex-direction: column; justify-content: center; align-items: center; gap: 2.5rem;
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300;
+  text-decoration: none; color: var(--brown); transition: color .2s;
+}
+.mobile-nav a:hover { color: var(--rose-dark); }
+.mobile-nav .mn-cta {
+  background: var(--rose-dark); color: white !important; font-family: 'DM Sans', sans-serif;
+  font-size: 1rem; padding: .9rem 3rem; border-radius: 50px; margin-top: .5rem;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100svh;
+  display: flex; align-items: center;
+  padding: 8rem 5rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -20%; right: -8%;
+  width: 58vw; height: 120%;
+  background: radial-gradient(ellipse at 60% 40%, #F0D5CA 0%, #E8C4B5 40%, transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: 5%; left: 5%;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, #F5E6DC 0%, transparent 70%);
+  z-index: 0;
+}
+.hero-content { position: relative; z-index: 1; max-width: 620px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .72rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--rose-dark); background: var(--rose-pale);
+  padding: .45rem 1.1rem; border-radius: 50px; margin-bottom: 1.8rem;
+  border: 1px solid rgba(201,123,106,.2);
+  animation: fadeUp .7s ease both;
+}
+.hero-badge svg { width: 13px; height: 13px; stroke: var(--rose-dark); stroke-width: 2; fill: none; }
+.hero h1 { animation: fadeUp .7s .12s ease both; margin-bottom: 1.6rem; }
+.hero-sub {
+  font-size: 1.05rem; line-height: 1.75; color: var(--brown-light);
+  max-width: 480px;
+  animation: fadeUp .7s .24s ease both; margin-bottom: 2.4rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp .7s .36s ease both; }
+.hero-proof {
+  display: flex; gap: 3rem; margin-top: 3.5rem;
+  padding-top: 2.5rem; border-top: 1px solid rgba(61,43,31,.1);
+  animation: fadeUp .7s .48s ease both;
+}
+.proof-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem; font-weight: 600; color: var(--rose-dark); line-height: 1;
+}
+.proof-label { font-size: .75rem; color: var(--brown-light); letter-spacing: .06em; text-transform: uppercase; margin-top: .2rem; }
+
+/* ── TRUST BAR ── */
+.trust {
+  background: var(--warm);
+  border-top: 1px solid rgba(61,43,31,.07);
+  border-bottom: 1px solid rgba(61,43,31,.07);
+  padding: 1.4rem 5rem;
+  display: flex; align-items: center; justify-content: center; gap: 4rem;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex; align-items: center; gap: .7rem;
+  font-size: .78rem; color: var(--brown-light); letter-spacing: .06em; text-transform: uppercase;
+}
+.trust-item svg { width: 16px; height: 16px; stroke: var(--rose-dark); stroke-width: 1.5; fill: none; flex-shrink: 0; }
+.trust-divider { width: 1px; height: 20px; background: rgba(61,43,31,.12); }
+
+/* ── ABOUT ── */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.about-left {
+  background: var(--warm);
+  padding: 7rem 4rem 7rem 5rem;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.about-right {
+  position: relative; overflow: hidden;
+  min-height: 600px;
+  background: linear-gradient(145deg, var(--rose-pale) 0%, #E8C0B4 50%, var(--rose-dark) 100%);
+}
+.about-right-silhouette {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; justify-content: center; align-items: flex-end;
+  opacity: .2;
+}
+.about-right-silhouette svg { width: 65%; fill: var(--brown); }
+.about-badge-wrap {
+  position: absolute; bottom: 2.5rem; left: 2.5rem; right: 2.5rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  z-index: 2;
+}
+.about-badge {
+  background: white; border-radius: var(--radius-md);
+  padding: 1.2rem 1.5rem; box-shadow: var(--shadow-lg);
+}
+.about-badge-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 600; color: var(--brown); margin-bottom: .6rem;
+}
+.about-check-list { list-style: none; display: flex; flex-direction: column; gap: .3rem; }
+.about-check-list li {
+  font-size: .8rem; color: var(--brown-light);
+  display: flex; align-items: center; gap: .5rem;
+}
+.about-check-list li::before { content: '✓'; color: var(--sage); font-weight: 700; }
+.about-quote {
+  background: var(--brown);
+  border-radius: var(--radius-md); padding: 1.4rem 1.6rem;
+}
+.about-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-style: italic; color: rgba(251,247,244,.85); line-height: 1.5;
+}
+.about-quote .aq-author { font-size: .75rem; color: var(--rose); letter-spacing: .1em; text-transform: uppercase; margin-top: .6rem; font-style: normal; font-family: 'DM Sans', sans-serif; }
+.about p.body { color: var(--brown-light); line-height: 1.8; font-size: .95rem; margin: 1.5rem 0 2rem; }
+
+/* ── SECTION COMMONS ── */
+.section { padding: 6rem 5rem; }
+.section-center { text-align: center; }
+.section-center .t-tag { justify-content: center; }
+.section-center .t-tag::before { display: none; }
+.section-center .t-h2 { margin: 0 auto; }
+.section-header { margin-bottom: 3.5rem; }
+
+/* ── SERVICES ── */
+.services { background: var(--cream); }
+.services-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+.services-sticky { position: sticky; top: 120px; }
+.services-intro p { color: var(--brown-light); line-height: 1.75; margin: 1.2rem 0 2rem; font-size: .95rem; }
+.services-list { display: flex; flex-direction: column; gap: 1px; }
+.svc {
+  background: white; border-radius: 0;
+  padding: 2rem; border-bottom: 1px solid rgba(61,43,31,.07);
+  display: grid; grid-template-columns: auto 1fr auto;
+  align-items: start; gap: 1.5rem;
+  transition: all .3s; cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.svc:first-child { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.svc:last-child { border-radius: 0 0 var(--radius-md) var(--radius-md); border-bottom: none; }
+.svc::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(to bottom, var(--rose), var(--rose-dark));
+  transform: scaleY(0); transition: transform .3s; transform-origin: top;
+}
+.svc:hover { background: var(--warm); }
+.svc:hover::before { transform: scaleY(1); }
+.svc-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: var(--rose); font-weight: 300; min-width: 28px;
+  padding-top: .1rem;
+}
+.svc h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+.svc p { font-size: .85rem; line-height: 1.6; color: var(--brown-light); }
+.svc-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--rose-pale); display: flex; align-items: center; justify-content: center;
+  transition: background .3s; flex-shrink: 0;
+}
+.svc:hover .svc-icon { background: var(--rose); }
+.svc-icon svg { width: 20px; height: 20px; stroke: var(--rose-dark); stroke-width: 1.5; fill: none; transition: stroke .3s; }
+.svc:hover .svc-icon svg { stroke: white; }
+
+/* ── HOW IT WORKS ── */
+.how { background: var(--brown); padding: 6rem 5rem; }
+.how .t-tag { color: var(--rose); }
+.how .t-tag::before { background: var(--rose); }
+.how .t-h2 { color: var(--cream); }
+.how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 3.5rem; }
+.how-step {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  padding: 2.5rem 2rem; position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.how-step:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.how-step:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.how-step:hover { background: rgba(255,255,255,.07); }
+.how-bg-num {
+  position: absolute; top: -1rem; right: -1rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem; font-weight: 600; color: rgba(255,255,255,.05);
+  line-height: 1; user-select: none;
+}
+.how-step-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; color: var(--rose); letter-spacing: .1em;
+  margin-bottom: 1.2rem; display: block;
+}
+.how-step h3 { font-size: 1.25rem; color: var(--cream); margin-bottom: .7rem; }
+.how-step p { font-size: .85rem; line-height: 1.7; color: rgba(251,247,244,.55); }
+.how-step-icon {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem;
+}
+.how-step-icon svg { width: 22px; height: 22px; stroke: var(--rose); stroke-width: 1.5; fill: none; }
+
+/* ── PACKS ── */
+.packs { background: var(--warm); }
+.packs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.pack {
+  background: white; border-radius: var(--radius-lg);
+  padding: 2.2rem; border: 1px solid rgba(61,43,31,.08);
+  position: relative; overflow: hidden; transition: all .3s;
+  display: flex; flex-direction: column;
+}
+.pack:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.pack.featured {
+  background: var(--brown); border-color: transparent;
+  box-shadow: var(--shadow-lg);
+}
+.pack-shine {
+  position: absolute; top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent);
+  transition: left .6s ease;
+}
+.pack:hover .pack-shine { left: 150%; }
+.pack-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+.pack-pill {
+  font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  padding: .35rem .9rem; border-radius: 50px;
+}
+.pack:not(.featured) .pack-pill { background: var(--rose-pale); color: var(--rose-dark); }
+.pack.featured .pack-pill { background: var(--accent); color: var(--brown); }
+.pack-badge { font-size: .68rem; color: var(--accent); letter-spacing: .1em; text-transform: uppercase; }
+.pack-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; }
+.pack:not(.featured) .pack-name { color: var(--brown); }
+.pack.featured .pack-name { color: white; }
+.pack-desc { font-size: .83rem; line-height: 1.6; margin: .4rem 0 1.5rem; }
+.pack:not(.featured) .pack-desc { color: var(--brown-light); }
+.pack.featured .pack-desc { color: rgba(251,247,244,.6); }
+.pack-price-wrap { margin-bottom: 1.8rem; padding-bottom: 1.8rem; border-bottom: 1px solid rgba(61,43,31,.08); }
+.pack.featured .pack-price-wrap { border-color: rgba(255,255,255,.12); }
+.pack-price {
+  font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 300;
+  line-height: 1;
+}
+.pack:not(.featured) .pack-price { color: var(--brown); }
+.pack.featured .pack-price { color: white; }
+.pack-period { font-size: .85rem; margin-left: 2px; }
+.pack:not(.featured) .pack-period { color: var(--brown-light); }
+.pack.featured .pack-period { color: rgba(255,255,255,.5); }
+.pack-features { list-style: none; display: flex; flex-direction: column; gap: .6rem; flex: 1; }
+.pack-features li {
+  font-size: .83rem; display: flex; align-items: center; gap: .7rem; padding: .3rem 0;
+}
+.pack:not(.featured) .pack-features li { color: var(--brown-light); }
+.pack.featured .pack-features li { color: rgba(251,247,244,.75); }
+.pack-features li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.pack:not(.featured) .pack-features li::before { background: var(--rose); }
+.pack.featured .pack-features li::before { background: var(--accent); }
+.pack-btn {
+  width: 100%; padding: .95rem; border-radius: 50px; margin-top: 2rem;
+  font-family: 'DM Sans', sans-serif; font-size: .87rem; font-weight: 500;
+  cursor: pointer; transition: all .25s; border: none;
+}
+.pack:not(.featured) .pack-btn { background: var(--warm); color: var(--brown); border: 1.5px solid rgba(61,43,31,.15); }
+.pack:not(.featured) .pack-btn:hover { background: var(--brown); color: white; border-color: var(--brown); }
+.pack.featured .pack-btn { background: white; color: var(--brown); }
+.pack.featured .pack-btn:hover { background: var(--cream); }
+
+/* ── TESTIMONIALS ── */
+.testimonials { background: var(--cream); padding: 6rem 5rem; }
+.testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.testi {
+  background: white; border-radius: var(--radius-lg);
+  padding: 2.2rem; border: 1px solid rgba(61,43,31,.07);
+  transition: all .3s; position: relative;
+}
+.testi:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.testi-stars { color: var(--accent); font-size: 1rem; letter-spacing: 2px; margin-bottom: 1.2rem; }
+.testi-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-style: italic; line-height: 1.6; color: var(--brown);
+  margin-bottom: 1.5rem;
+}
+.testi-text::before { content: '\201C'; }
+.testi-text::after { content: '\201D'; }
+.testi-author { display: flex; align-items: center; gap: .9rem; }
+.testi-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose-pale), var(--rose-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: white;
+  flex-shrink: 0;
+}
+.testi-name { font-size: .88rem; font-weight: 500; color: var(--brown); }
+.testi-meta { font-size: .75rem; color: var(--brown-light); margin-top: .1rem; }
+.testi-tag {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--rose-dark); background: var(--rose-pale);
+  padding: .25rem .65rem; border-radius: 50px;
+}
+
+/* ── COACHING TIPS ── */
+.tips { background: white; }
+.tips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.tip {
+  padding: 2rem; border-radius: var(--radius-md);
+  border: 1px solid rgba(61,43,31,.08); display: flex; gap: 1.5rem;
+  transition: all .3s; background: var(--cream);
+}
+.tip:hover { background: white; box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+.tip-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 300; color: var(--rose-pale);
+  line-height: 1; min-width: 38px; transition: color .3s;
+}
+.tip:hover .tip-num { color: var(--rose); }
+.tip h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--brown); margin-bottom: .4rem; }
+.tip p { font-size: .84rem; line-height: 1.65; color: var(--brown-light); }
+
+/* ── BOOKING ── */
+.booking { background: var(--warm); }
+.booking-wrap { max-width: 740px; margin: 0 auto; }
+.booking-form {
+  background: white; border-radius: var(--radius-lg); padding: 3rem;
+  box-shadow: var(--shadow-lg); margin-top: 3rem;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+.form-group { display: flex; flex-direction: column; gap: .45rem; }
+.form-label { font-size: .72rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--brown-light); }
+.form-input {
+  padding: .9rem 1.1rem; border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(61,43,31,.12); background: var(--cream);
+  font-family: 'DM Sans', sans-serif; font-size: .9rem; color: var(--brown);
+  transition: border-color .2s; outline: none;
+}
+.form-input:focus { border-color: var(--rose-dark); background: white; }
+.form-input.error { border-color: #d94f4f; }
+.field-error { font-size: .73rem; color: #d94f4f; display: none; }
+.field-error.show { display: block; }
+textarea.form-input { resize: vertical; min-height: 110px; }
+.form-full { grid-column: 1 / -1; }
+.form-submit { width: 100%; justify-content: center; margin-top: .5rem; padding: 1rem; font-size: .92rem; }
+.form-success { display: none; text-align: center; padding: 2.5rem 1rem; }
+.form-success.show { display: block; }
+.form-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+.form-success h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--brown); margin-bottom: .5rem; }
+.form-success p { color: var(--brown-light); font-size: .9rem; }
+
+/* ── CONTACT ── */
+.contact { background: var(--brown); padding: 6rem 5rem; }
+.contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+.contact .t-tag { color: var(--rose); }
+.contact .t-tag::before { background: var(--rose); }
+.contact .t-h2 { color: var(--cream); }
+.contact-desc { color: rgba(251,247,244,.55); line-height: 1.75; font-size: .92rem; margin: 1.2rem 0 2rem; }
+.contact-items { display: flex; flex-direction: column; gap: 1rem; }
+.contact-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.4rem; background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius-sm);
+  transition: background .2s;
+}
+.contact-item:hover { background: rgba(255,255,255,.1); }
+.contact-item svg { width: 18px; height: 18px; stroke: var(--rose); stroke-width: 1.5; fill: none; flex-shrink: 0; }
+.contact-item span { font-size: .87rem; color: rgba(251,247,244,.7); }
+.contact-form-box { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius-lg); padding: 2.5rem; }
+.contact-form-box .t-h3 { color: var(--cream); font-size: 1.4rem; margin-bottom: 1.8rem; }
+.contact-form-box .form-input { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.12); color: var(--cream); }
+.contact-form-box .form-input::placeholder { color: rgba(251,247,244,.3); }
+.contact-form-box .form-input:focus { border-color: var(--rose); background: rgba(255,255,255,.12); }
+.contact-form-box .form-label { color: rgba(251,247,244,.5); }
+.contact-form-box .form-input option { background: var(--brown); }
+
+/* ── FOOTER ── */
+footer { background: #2A1A10; padding: 4rem 5rem 2.5rem; }
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand {}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 600; color: var(--cream);
+  text-decoration: none; display: block; margin-bottom: .6rem;
+}
+.footer-logo em { font-style: normal; color: var(--rose); }
+.footer-tagline { font-size: .82rem; color: rgba(251,247,244,.4); line-height: 1.6; max-width: 220px; }
+.footer-socials { display: flex; gap: .8rem; margin-top: 1.4rem; }
+.social-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; transition: all .2s;
+}
+.social-btn:hover { background: var(--rose-dark); border-color: var(--rose-dark); }
+.social-btn svg { width: 16px; height: 16px; stroke: rgba(255,255,255,.7); stroke-width: 1.5; fill: none; }
+.social-btn:hover svg { stroke: white; }
+.footer-col h5 {
+  font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(251,247,244,.35); margin-bottom: 1.2rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+.footer-col ul li a {
+  font-size: .84rem; color: rgba(251,247,244,.5); text-decoration: none; transition: color .2s;
+}
+.footer-col ul li a:hover { color: var(--rose); }
+.footer-bottom {
+  padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.08);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy { font-size: .78rem; color: rgba(251,247,244,.3); }
+.footer-legal { display: flex; gap: 1.5rem; }
+.footer-legal a { font-size: .78rem; color: rgba(251,247,244,.3); text-decoration: none; }
+.footer-legal a:hover { color: var(--rose); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── MOBILE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero { padding: 7rem 1.5rem 4rem; }
+  .hero::before { width: 100vw; right: -30%; }
+  .about { grid-template-columns: 1fr; }
+  .about-right { min-height: 420px; }
+  .about-left { padding: 4rem 1.5rem; }
+  .services-layout { grid-template-columns: 1fr; }
+  .services-sticky { position: static; }
+  .section { padding: 4rem 1.5rem; }
+  .how { padding: 4rem 1.5rem; }
+  .how-grid { grid-template-columns: 1fr; }
+  .how-step:first-child { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+  .how-step:last-child { border-radius: 0 0 var(--radius-md) var(--radius-md); }
+  .packs { padding: 4rem 1.5rem; }
+  .packs-grid { grid-template-columns: 1fr; }
+  .testimonials { padding: 4rem 1.5rem; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .tips { padding: 4rem 1.5rem; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .booking { padding: 4rem 1.5rem; }
+  .booking-form { padding: 2rem 1.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact { padding: 4rem 1.5rem; }
+  .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  footer { padding: 3rem 1.5rem 2rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .trust { padding: 1.2rem 1.5rem; gap: 1.2rem; }
+  .trust-divider { display: none; }
+  .hero-proof { gap: 1.5rem; flex-wrap: wrap; }
+  .hero-proof { gap: 1.5rem; flex-wrap: wrap; }
+}
+@media (max-width: 480px) {
+  .footer-top { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu">
+  <a href="#about"      onclick="closeMobileNav()">À propos</a>
+  <a href="#services"   onclick="closeMobileNav()">Services</a>
+  <a href="#packs"      onclick="closeMobileNav()">Packs</a>
+  <a href="#avis"       onclick="closeMobileNav()">Avis</a>
+  <a href="#reserver"   onclick="closeMobileNav()">Réserver</a>
+  <a href="#contact"    onclick="closeMobileNav()" class="mn-cta">Me contacter</a>
+</div>
+
+<!-- NAV -->
+<nav aria-label="Navigation principale">
+  <a href="#" class="nav-logo" aria-label="BSoFit Coaching – Accueil">BSo<em>Fit</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packs">Packs</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#reserver">Réserver</a></li>
+    <li><a href="#contact" class="nav-cta">Me contacter</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileNav">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-content">
+    <span class="hero-badge">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Sport &amp; Bien-être Féminin
+    </span>
+    <h1 class="t-h1">Retrouve ta <em>force</em><br>depuis chez toi</h1>
+    <p class="hero-sub">J'accompagne les femmes et les mamans à pratiquer le sport, prendre soin d'elles et reprendre confiance en elles — sans régime strict, sans frustration et sans passer des heures à s'entraîner.</p>
+    <div class="hero-actions">
+      <a href="#reserver" class="btn btn-fill">
+        Réserver un coaching
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#packs" class="btn btn-outline">Voir les packs</a>
+    </div>
+    <div class="hero-proof" aria-label="Chiffres clés">
+      <div>
+        <div class="proof-num">200+</div>
+        <div class="proof-label">Femmes accompagnées</div>
+      </div>
+      <div>
+        <div class="proof-num">5★</div>
+        <div class="proof-label">Avis clients</div>
+      </div>
+      <div>
+        <div class="proof-num">100%</div>
+        <div class="proof-label">À la maison</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust" aria-label="Garanties">
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Sans matériel
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+    Résultats en 4 semaines
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    Adapté aux mamans
+  </div>
+  <div class="trust-divider"></div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    Programmes personnalisés
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about" aria-label="À propos">
+  <div class="about-left reveal">
+    <span class="t-tag">Qui suis-je ?</span>
+    <h2 class="t-h2">Une coach qui<br><em>vous ressemble</em></h2>
+    <p class="body">Maman moi-même, je sais à quel point il est difficile de trouver du temps pour soi. C'est pourquoi j'ai créé BSoFit Coaching : des programmes sport adaptés à votre vie, votre corps, votre rythme.</p>
+    <p class="body" style="margin-top:0">Chez BSoFit, on ne parle pas de régime draconien ni d'heures de cardio. On parle de retrouver de l'énergie, de la confiance, et du plaisir de bouger — depuis votre salon.</p>
+    <a href="#reserver" class="btn btn-fill" style="width:fit-content">Commencer maintenant
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="about-right reveal" aria-hidden="true">
+    <div class="about-right-silhouette">
+      <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="26" rx="17" ry="17"/>
+        <path d="M24 82 Q32 56 50 53 Q68 56 76 82 L80 132 Q68 137 50 137 Q32 137 20 132 Z"/>
+        <path d="M24 82 L10 122 Q14 130 22 124 L34 90"/>
+        <path d="M76 82 L90 122 Q86 130 78 124 L66 90"/>
+        <path d="M34 134 L28 192 Q36 197 44 192 L50 152 L56 192 Q64 197 72 192 L66 134"/>
+      </svg>
+    </div>
+    <div class="about-badge-wrap">
+      <div class="about-badge">
+        <div class="about-badge-title">Mes engagements</div>
+        <ul class="about-check-list">
+          <li>Programmes 100% personnalisés</li>
+          <li>Sans matériel nécessaire</li>
+          <li>Adapté aux mamans et post-partum</li>
+          <li>Suivi bienveillant & résultats durables</li>
+        </ul>
+      </div>
+      <div class="about-quote">
+        <p>"Le sport ne devrait pas être une punition. C'est un cadeau qu'on se fait."</p>
+        <p class="aq-author">— BSoFit Coaching</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services" aria-label="Services">
+  <div class="services-layout">
+    <div class="services-sticky reveal">
+      <span class="t-tag">Ce que je propose</span>
+      <h2 class="t-h2">Mes <em>prestations</em></h2>
+      <p class="services-intro">Tout ce dont vous avez besoin pour transformer votre quotidien, sans quitter votre maison.</p>
+      <a href="#reserver" class="btn btn-fill" style="width:fit-content">Réserver
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="services-list reveal">
+      <div class="svc">
+        <span class="svc-num">01</span>
+        <div>
+          <h3 class="t-h3">Coaching Individuel</h3>
+          <p>Séances de sport personnalisées, adaptées à votre niveau et vos objectifs. Je suis à vos côtés à chaque étape pour vous guider et vous motiver.</p>
+        </div>
+        <div class="svc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M6 12h12M3 8h3M18 8h3M3 16h3M18 16h3"/></svg>
+        </div>
+      </div>
+      <div class="svc">
+        <span class="svc-num">02</span>
+        <div>
+          <h3 class="t-h3">Cours pour Mamans</h3>
+          <p>Des programmes spécialement conçus pour les nouvelles mamans. Reprise en douceur, renforcement post-partum, flexibilité des horaires.</p>
+        </div>
+        <div class="svc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+      </div>
+      <div class="svc">
+        <span class="svc-num">03</span>
+        <div>
+          <h3 class="t-h3">Perte de Poids</h3>
+          <p>Programmes équilibrés combinant exercice ciblé et conseils nutritionnels pour une perte de poids durable, saine et sans frustration.</p>
+        </div>
+        <div class="svc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+      </div>
+      <div class="svc">
+        <span class="svc-num">04</span>
+        <div>
+          <h3 class="t-h3">Reprise du Sport</h3>
+          <p>Pas pratiqué depuis longtemps ? Je vous guide pour reprendre sans blessure, progressivement, avec plaisir et à votre rythme.</p>
+        </div>
+        <div class="svc-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" aria-label="Comment ça marche">
+  <div class="reveal" style="max-width:540px">
+    <span class="t-tag">La méthode BSoFit</span>
+    <h2 class="t-h2" style="color:var(--cream)">Commencer est<br><em>plus simple</em> que tu ne le penses</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step reveal">
+      <div class="how-bg-num">1</div>
+      <div class="how-step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <span class="how-step-num">Étape 01</span>
+      <h3>Consultation gratuite</h3>
+      <p>On échange sur vos objectifs, votre niveau et votre rythme de vie. Ensemble, on définit le programme qui vous correspond vraiment.</p>
+    </div>
+    <div class="how-step reveal">
+      <div class="how-bg-num">2</div>
+      <div class="how-step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <span class="how-step-num">Étape 02</span>
+      <h3>Programme sur mesure</h3>
+      <p>Je crée votre plan d'entraînement personnalisé — adapté à votre corps, vos contraintes de temps et vos préférences. Sans équipement.</p>
+    </div>
+    <div class="how-step reveal">
+      <div class="how-bg-num">3</div>
+      <div class="how-step-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <span class="how-step-num">Étape 03</span>
+      <h3>Suivi & résultats</h3>
+      <p>Je vous accompagne chaque semaine : ajustements, motivation et bilans réguliers pour des résultats visibles et durables dans le temps.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKS -->
+<section class="packs section" id="packs" aria-label="Packs et tarifs">
+  <div class="section-header section-center reveal">
+    <span class="t-tag">Tarifs & Formules</span>
+    <h2 class="t-h2">Choisissez votre <em>pack</em></h2>
+    <p style="color:var(--brown-light); margin-top:.8rem; font-size:.92rem;">Des formules flexibles pour tous les profils et tous les budgets. Paiement par PayPal ou virement bancaire.</p>
+  </div>
+  <div class="packs-grid">
+    <div class="pack reveal">
+      <div class="pack-shine"></div>
+      <div class="pack-top">
+        <div class="pack-pill">Essentiel</div>
+      </div>
+      <div class="pack-name">Starter</div>
+      <div class="pack-desc">Pour découvrir ma méthode et commencer en douceur.</div>
+      <div class="pack-price-wrap">
+        <div class="pack-price">49<span class="pack-period">€ / mois</span></div>
+      </div>
+      <ul class="pack-features" aria-label="Inclus dans le pack Starter">
+        <li>2 séances par semaine</li>
+        <li>Programme personnalisé</li>
+        <li>Accès espace membre</li>
+        <li>Conseils nutrition de base</li>
+        <li>Support par email</li>
+      </ul>
+      <button class="pack-btn" onclick="document.getElementById('reserver').scrollIntoView({behavior:'smooth'})" aria-label="Choisir le pack Starter">Commencer →</button>
+    </div>
+    <div class="pack featured reveal">
+      <div class="pack-shine"></div>
+      <div class="pack-top">
+        <div class="pack-pill">Le plus choisi</div>
+        <div class="pack-badge">⭐ Recommandé</div>
+      </div>
+      <div class="pack-name">Transformation</div>
+      <div class="pack-desc">L'offre complète pour des résultats visibles et durables.</div>
+      <div class="pack-price-wrap">
+        <div class="pack-price">89<span class="pack-period">€ / mois</span></div>
+      </div>
+      <ul class="pack-features" aria-label="Inclus dans le pack Transformation">
+        <li>4 séances par semaine</li>
+        <li>Suivi nutritionnel complet</li>
+        <li>Coaching WhatsApp</li>
+        <li>Plan repas personnalisé</li>
+        <li>Bilan mensuel vidéo</li>
+        <li>Accès communauté privée</li>
+      </ul>
+      <button class="pack-btn" onclick="document.getElementById('reserver').scrollIntoView({behavior:'smooth'})" aria-label="Choisir le pack Transformation">Commencer →</button>
+    </div>
+    <div class="pack reveal">
+      <div class="pack-shine"></div>
+      <div class="pack-top">
+        <div class="pack-pill">Spécial mamans</div>
+      </div>
+      <div class="pack-name">Maman Active</div>
+      <div class="pack-desc">Conçu pour les mamans qui veulent reprendre soin d'elles.</div>
+      <div class="pack-price-wrap">
+        <div class="pack-price">69<span class="pack-period">€ / mois</span></div>
+      </div>
+      <ul class="pack-features" aria-label="Inclus dans le pack Maman Active">
+        <li>3 séances adaptées</li>
+        <li>Exercices post-partum</li>
+        <li>Flexibilité des horaires</li>
+        <li>Communauté privée mamans</li>
+        <li>Conseils bien-être & récupération</li>
+      </ul>
+      <button class="pack-btn" onclick="document.getElementById('reserver').scrollIntoView({behavior:'smooth'})" aria-label="Choisir le pack Maman Active">Commencer →</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section-center" id="avis" aria-label="Avis clients">
+  <div class="reveal">
+    <span class="t-tag">Témoignages</span>
+    <h2 class="t-h2">Ce qu'elles <em>disent</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi reveal">
+      <div class="testi-tag">Pack Transformation</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">En 2 mois j'ai retrouvé de l'énergie que je n'avais plus depuis des années. Les séances sont courtes, efficaces, et vraiment adaptées à ma vie de maman.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Sarah M.</div>
+          <div class="testi-meta">Maman de 2 enfants · Lyon</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi reveal">
+      <div class="testi-tag">Pack Maman Active</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Après ma grossesse je ne savais pas par où commencer. BSoFit m'a accompagnée en douceur, sans pression. Je me sens enfin bien dans mon corps.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">L</div>
+        <div>
+          <div class="testi-name">Léa K.</div>
+          <div class="testi-meta">Post-partum · Paris</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi reveal">
+      <div class="testi-tag">Pack Starter</div>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">Je n'avais pas fait de sport depuis 5 ans. Grâce à la progression douce et aux encouragements, j'ai tenu sur la durée. Résultats visibles dès le premier mois !</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Amina B.</div>
+          <div class="testi-meta">Reprise du sport · Bordeaux</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="tips section" id="coaching" aria-label="Conseils coaching">
+  <div class="section-header section-center reveal">
+    <span class="t-tag">Mes conseils</span>
+    <h2 class="t-h2">Reprendre le sport <em>intelligemment</em></h2>
+    <p style="color:var(--brown-light); margin-top:.8rem; font-size:.92rem;">Les piliers d'une remise en forme réussie, sans frustration.</p>
+  </div>
+  <div class="tips-grid">
+    <div class="tip reveal">
+      <div class="tip-num">01</div>
+      <div>
+        <h4>Progressivité avant tout</h4>
+        <p>On commence doucement et on augmente l'intensité progressivement. Pas de blessure, pas de découragement.</p>
+      </div>
+    </div>
+    <div class="tip reveal">
+      <div class="tip-num">02</div>
+      <div>
+        <h4>Nutrition équilibrée</h4>
+        <p>Pas de régime strict. On apprend à manger de façon équilibrée avec des aliments que vous aimez.</p>
+      </div>
+    </div>
+    <div class="tip reveal">
+      <div class="tip-num">03</div>
+      <div>
+        <h4>Régularité vs Intensité</h4>
+        <p>20 minutes par jour vaut mieux qu'une heure une fois par semaine. La constance est la clé du succès.</p>
+      </div>
+    </div>
+    <div class="tip reveal">
+      <div class="tip-num">04</div>
+      <div>
+        <h4>Hydratation & Récupération</h4>
+        <p>2L d'eau par jour minimum et des nuits de qualité. Le repos fait partie intégrante de l'entraînement.</p>
+      </div>
+    </div>
+    <div class="tip reveal">
+      <div class="tip-num">05</div>
+      <div>
+        <h4>Mindset positif</h4>
+        <p>On célèbre chaque progrès, même petit. La bienveillance envers soi-même est votre meilleure alliée.</p>
+      </div>
+    </div>
+    <div class="tip reveal">
+      <div class="tip-num">06</div>
+      <div>
+        <h4>Renforcement musculaire</h4>
+        <p>Des exercices ciblés pour tonifier sans se blesser. Adaptés à votre niveau et votre corps.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="reserver" aria-label="Réservation">
+  <div class="booking-wrap">
+    <div class="section-center reveal">
+      <span class="t-tag">Demande de réservation</span>
+      <h2 class="t-h2">Réservez votre <em>séance</em></h2>
+      <p style="color:var(--brown-light); margin-top:.8rem; max-width:480px; margin-inline:auto; font-size:.92rem; line-height:1.7;">Choisissez votre programme et envoyez votre demande. Je vous recontacte sous 24h.</p>
+    </div>
+    <div class="booking-form reveal">
+      <div class="form-success" id="bookingSuccess" role="alert">
+        <div class="form-success-icon">✅</div>
+        <h4>Demande envoyée !</h4>
+        <p>Merci ! Je vous contacte sous 24h pour confirmer votre séance.</p>
+      </div>
+      <form id="bookingForm" novalidate aria-label="Formulaire de réservation">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="b-prenom">Prénom *</label>
+            <input class="form-input" type="text" id="b-prenom" name="prenom" placeholder="Votre prénom" required autocomplete="given-name" aria-describedby="err-b-prenom">
+            <span class="field-error" id="err-b-prenom" role="alert">Veuillez saisir votre prénom.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="b-nom">Nom *</label>
+            <input class="form-input" type="text" id="b-nom" name="nom" placeholder="Votre nom" required autocomplete="family-name" aria-describedby="err-b-nom">
+            <span class="field-error" id="err-b-nom" role="alert">Veuillez saisir votre nom.</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="b-email">Email *</label>
+            <input class="form-input" type="email" id="b-email" name="email" placeholder="votre@email.com" required autocomplete="email" aria-describedby="err-b-email">
+            <span class="field-error" id="err-b-email" role="alert">Veuillez saisir un email valide.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="b-tel">Téléphone *</label>
+            <input class="form-input" type="tel" id="b-tel" name="tel" placeholder="+33 6 00 00 00 00" required autocomplete="tel" aria-describedby="err-b-tel">
+            <span class="field-error" id="err-b-tel" role="alert">Veuillez saisir votre numéro.</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="b-type">Type de coaching *</label>
+            <select class="form-input" id="b-type" name="type" required aria-describedby="err-b-type">
+              <option value="">Choisissez un type</option>
+              <option>Coaching individuel</option>
+              <option>Cours mamans</option>
+              <option>Programme perte de poids</option>
+              <option>Reprise du sport</option>
+            </select>
+            <span class="field-error" id="err-b-type" role="alert">Veuillez choisir un type.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="b-pack">Pack souhaité *</label>
+            <select class="form-input" id="b-pack" name="pack" required aria-describedby="err-b-pack">
+              <option value="">Choisissez un pack</option>
+              <option>Pack Starter – 49€/mois</option>
+              <option>Pack Transformation – 89€/mois</option>
+              <option>Pack Maman Active – 69€/mois</option>
+            </select>
+            <span class="field-error" id="err-b-pack" role="alert">Veuillez choisir un pack.</span>
+          </div>
+        </div>
+        <div class="form-group form-full" style="margin-bottom:1.2rem">
+          <label class="form-label" for="b-message">Message (optionnel)</label>
+          <textarea class="form-input" id="b-message" name="message" placeholder="Dites-moi en quelques mots vos objectifs et votre situation actuelle..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-fill form-submit">
+          Envoyer ma demande
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" aria-label="Contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <span class="t-tag">Contact</span>
+      <h2 class="t-h2">Une <em>question</em> ?</h2>
+      <p class="contact-desc">N'hésitez pas à me contacter pour toute question sur mes programmes, mes tarifs ou simplement pour qu'on discute de vos objectifs.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>contact@bsofit-coaching.fr</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.57 3.41 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.88-.88a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>+33 6 00 00 00 00</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>@bsofit_coaching</span>
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Réponse sous 24h</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-box reveal">
+      <h3 class="t-h3">Envoyer un <em>message</em></h3>
+      <div class="form-success" id="contactSuccess" role="alert" style="padding:1.5rem 0">
+        <div class="form-success-icon">✅</div>
+        <h4 style="color:var(--cream)">Message envoyé !</h4>
+        <p style="color:rgba(251,247,244,.6)">Je reviens vers vous très bientôt.</p>
+      </div>
+      <form id="contactForm" novalidate aria-label="Formulaire de contact">
+        <div class="form-group" style="margin-bottom:1rem">
+          <label class="form-label" for="c-nom">Votre nom *</label>
+          <input class="form-input" type="text" id="c-nom" name="nom" placeholder="Prénom Nom" required autocomplete="name" aria-describedby="err-c-nom">
+          <span class="field-error" id="err-c-nom" role="alert">Veuillez saisir votre nom.</span>
+        </div>
+        <div class="form-group" style="margin-bottom:1rem">
+          <label class="form-label" for="c-email">Email *</label>
+          <input class="form-input" type="email" id="c-email" name="email" placeholder="votre@email.com" required autocomplete="email" aria-describedby="err-c-email">
+          <span class="field-error" id="err-c-email" role="alert">Veuillez saisir un email valide.</span>
+        </div>
+        <div class="form-group" style="margin-bottom:1rem">
+          <label class="form-label" for="c-sujet">Sujet *</label>
+          <select class="form-input" id="c-sujet" name="sujet" required aria-describedby="err-c-sujet">
+            <option value="">Choisissez un sujet</option>
+            <option>Question sur les packs</option>
+            <option>Informations coaching</option>
+            <option>Partenariat</option>
+            <option>Autre</option>
+          </select>
+          <span class="field-error" id="err-c-sujet" role="alert">Veuillez choisir un sujet.</span>
+        </div>
+        <div class="form-group" style="margin-bottom:1.5rem">
+          <label class="form-label" for="c-message">Message *</label>
+          <textarea class="form-input" id="c-message" name="message" placeholder="Votre message..." required aria-describedby="err-c-message"></textarea>
+          <span class="field-error" id="err-c-message" role="alert">Veuillez saisir votre message.</span>
+        </div>
+        <button type="submit" class="btn btn-ghost" style="width:100%; justify-content:center">
+          Envoyer le message
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">BSo<em>Fit</em> Coaching</a>
+      <p class="footer-tagline">Sport à la maison pour femmes &amp; mamans. Résultats durables, sans équipement.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Instagram BSoFit">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="Facebook BSoFit">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="TikTok BSoFit">
+          <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#packs">Packs & Tarifs</a></li>
+        <li><a href="#avis">Témoignages</a></li>
+        <li><a href="#reserver">Réserver</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Coaching individuel</a></li>
+        <li><a href="#services">Cours pour mamans</a></li>
+        <li><a href="#services">Perte de poids</a></li>
+        <li><a href="#services">Reprise du sport</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:contact@bsofit-coaching.fr">contact@bsofit-coaching.fr</a></li>
+        <li><a href="tel:+33600000000">+33 6 00 00 00 00</a></li>
+        <li><a href="#contact">Envoyer un message</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 BSoFit Coaching — Tous droits réservés</p>
+    <div class="footer-legal">
+      <a href="#">Mentions légales</a>
+      <a href="#">Politique de confidentialité</a>
+      <a href="#">CGV</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Hamburger ── */
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+
+hamburger.addEventListener('click', () => {
+  const open = mobileNav.classList.toggle('open');
+  hamburger.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', String(open));
+  hamburger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+
+function closeMobileNav() {
+  mobileNav.classList.remove('open');
+  hamburger.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.setAttribute('aria-label', 'Ouvrir le menu');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && mobileNav.classList.contains('open')) closeMobileNav();
+});
+
+/* ── Form validation ── */
+function validateField(input) {
+  const err = document.getElementById('err-' + input.id);
+  let valid = true;
+  if (input.tagName === 'SELECT') {
+    valid = !!input.value;
+  } else if (input.type === 'email') {
+    valid = !input.required || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+  } else {
+    valid = !input.required || input.value.trim().length > 0;
+  }
+  input.classList.toggle('error', !valid);
+  if (err) err.classList.toggle('show', !valid);
+  return valid;
+}
+
+function validateForm(id) {
+  let ok = true;
+  document.getElementById(id).querySelectorAll('[required]').forEach(f => {
+    if (!validateField(f)) ok = false;
+  });
+  return ok;
+}
+
+document.querySelectorAll('input, select, textarea').forEach(f => {
+  if (!f.id) return;
+  f.addEventListener('blur', () => validateField(f));
+  f.addEventListener('input', () => { if (f.classList.contains('error')) validateField(f); });
+});
+
+/* ── Form submission ── */
+/* Replace YOUR_FORM_ID with your Formspree ID at https://formspree.io */
+const FORMSPREE_ID = 'YOUR_FORM_ID';
+
+async function submitForm(formId, successId) {
+  if (!validateForm(formId)) return;
+  const form = document.getElementById(formId);
+  const btn = form.querySelector('button[type="submit"]');
+  const orig = btn.textContent;
+  btn.textContent = 'Envoi en cours…';
+  btn.disabled = true;
+
+  let sent = false;
+  if (FORMSPREE_ID !== 'YOUR_FORM_ID') {
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      if (res.ok) sent = true;
+    } catch (_) {}
+  }
+
+  if (sent) {
+    form.style.display = 'none';
+    document.getElementById(successId).classList.add('show');
+  } else {
+    const data = Object.fromEntries(new FormData(form));
+    const sub = encodeURIComponent(data.sujet || 'Demande BSoFit Coaching');
+    const body = encodeURIComponent(Object.entries(data).map(([k, v]) => `${k}: ${v}`).join('\n'));
+    window.location.href = `mailto:contact@bsofit-coaching.fr?subject=${sub}&body=${body}`;
+  }
+
+  btn.textContent = orig;
+  btn.disabled = false;
+}
+
+document.getElementById('bookingForm').addEventListener('submit', e => { e.preventDefault(); submitForm('bookingForm', 'bookingSuccess'); });
+document.getElementById('contactForm').addEventListener('submit', e => { e.preventDefault(); submitForm('contactForm', 'contactSuccess'); });
+
+/* ── Scroll reveal ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+['.services-list', '.packs-grid', '.testimonials-grid', '.tips-grid', '.how-grid'].forEach(sel => {
+  document.querySelectorAll(sel).forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i * 0.08) + 's'; });
+  });
+});
+
+/* ── Pack scroll ── */
+document.querySelectorAll('.pack-btn').forEach(btn => {
+  btn.addEventListener('click', () => document.getElementById('reserver').scrollIntoView({ behavior: 'smooth' }));
+});
+</script>
+</body>
+</html>
